@@ -5,6 +5,9 @@ const BASE_MAPS = [PROTO, "", ["maps", "google", "com"].join("."), "maps"].join(
 const DIRECCION_TEXTO =
   "Camino San Guillermo, Condominio Santa Isabel, Talagante, Región Metropolitana, Chile";
 
+const serieFotos = (numero, letras) =>
+  letras.split("").map((letra) => `/ig/trabajo-${numero}${letra}.jpg`);
+
 export const EMPRESA = {
   nombre: "Karventek Automotriz",
   dominio: "www.karventek.cl",
@@ -87,29 +90,19 @@ export const VEHICULOS = [
 export const POSTS_INSTAGRAM = [
   {
     id: "ig-1",
-    archivos: [
-      "/ig/trabajo-1a.jpg",
-      "/ig/trabajo-1b.jpg",
-      "/ig/trabajo-1c.jpg",
-    ],
+    archivos: serieFotos(1, "abcdefghijkl"),
     titulo: "Mantención completa con respaldo fotográfico",
     url: `${BASE_IG}/`,
   },
   {
     id: "ig-2",
-    archivos: [
-      "/ig/trabajo-2a.jpg",
-      "/ig/trabajo-2b.jpg",
-    ],
+    archivos: serieFotos(2, "abcdefghijklmno"),
     titulo: "Inspección precompra antes de cerrar trato",
     url: `${BASE_IG}/`,
   },
   {
     id: "ig-3",
-    archivos: [
-      "/ig/trabajo-3a.jpg",
-      "/ig/trabajo-3b.jpg",
-    ],
+    archivos: serieFotos(3, "abcdefgh"),
     titulo: "Nuevo ingreso revisado en taller",
     url: `${BASE_IG}/`,
   },
