@@ -201,6 +201,21 @@ export const PREGUNTAS_FRECUENTES = [
       "Enviamos fotos y explicación clara por WhatsApp, sin tecnicismos, mostrando el estado real de piezas como pastillas, discos, filtros o posibles fugas.",
   },
   {
+    pregunta: "¿Qué promociones y descuentos tienen vigentes en el taller?",
+    respuesta:
+      "En mantención por kilometraje incluimos chequeo de niveles y escáner preventivo gratis a los 5.000 km o 6 meses. En diagnóstico por falla abonamos $20.000 si reparas dentro de 15 días, en frenos descontamos el 100% de la revisión al cambiar pastillas o discos, y dentro de Talagante el retiro en carro romano es gratis en órdenes sobre $180.000.",
+  },
+  {
+    pregunta: "¿Qué incluye la Inspección Precompra y cuánto cuesta fuera de Talagante?",
+    respuesta:
+      "Incluye revisión visual completa, chequeo de niveles, salud de batería y estado de líquidos con instrumentos, más escáner profesional con informe. Cuesta $79.990 sin recargo en la Provincia de Talagante y tiene un tope máximo de $99.990 en toda la Región Metropolitana. Si descartas el primer auto, tienes $15.000 de descuento en la segunda revisión del mismo mes.",
+  },
+  {
+    pregunta: "¿Cuándo se puede trasladar un auto en carro tipo romano y qué pasa con los automáticos?",
+    respuesta:
+      "El carro tipo romano es seguro cuando las ruedas motrices van montadas sobre el carro (como la mayoría de los tracción delantera) y tiene 15% de descuento en el segundo tramo si pides retiro y entrega. En automáticos de tracción trasera, AWD / 4x4 permanente, híbridos/eléctricos o con caja trabada en P, coordinamos grúa rampa (cama baja) con un proveedor externo de confianza para proteger la transmisión.",
+  },
+  {
     pregunta: "¿Los trabajos del taller tienen garantía?",
     respuesta:
       "Sí, todos nuestros trabajos cuentan con garantía sobre la mano de obra realizada y la garantía propia del repuesto instalado.",
