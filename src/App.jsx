@@ -98,19 +98,38 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-slate-900">
-      <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-2">
-          <a href="#inicio" className="flex h-16 w-64 items-center justify-center overflow-hidden md:h-20 md:w-72">
-            <img src="/logo-karventek.png" alt={EMPRESA.nombre} className="h-full w-full scale-[1.25] object-contain object-center" />
+      <div className="bg-gradient-to-r from-[#D62828] via-[#b51f24] to-[#0B2545] text-white">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-3 px-4 py-2.5 text-center text-xs md:text-sm">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-400 px-3 py-0.5 text-[11px] font-extrabold uppercase tracking-wide text-[#0B2545] shadow-sm">
+            <span className="h-2 w-2 animate-pulse rounded-full bg-[#D62828]" />
+            Oferta Taller
+          </span>
+          <p className="font-semibold">
+            En mantenciones sobre <span className="font-extrabold text-amber-300">$200.000</span> te llevas{" "}
+            <span className="font-extrabold underline decoration-amber-300 underline-offset-2">Kit de Emergencia GRATIS</span>{" "}
+            (extintor, chaleco amarillo, triángulo y bolso)
+          </p>
+          <a href={linkWhatsapp(EMPRESA.whatsappTaller, "Hola Karventek, quiero agendar una mantención sobre $200.000 con el Kit de Emergencia de regalo.")} target="_blank" rel="noreferrer" className="rounded-full bg-white px-3.5 py-1 text-xs font-extrabold text-[#0B2545] shadow transition hover:bg-amber-300">
+            Lo quiero →
           </a>
-          <nav className="hidden items-center gap-6 text-sm font-medium text-[#0B2545] md:flex">
-            <a href="#vitrina" className="hover:text-[#D62828]">Vehículos</a>
-            <a href="#taller" className="hover:text-[#D62828]">Taller</a>
-            <a href="#cotizar" className="hover:text-[#D62828]">Cotizar</a>
-            <a href="#faq" className="hover:text-[#D62828]">Preguntas</a>
-            <a href="#contacto" className="hover:text-[#D62828]">Contacto</a>
+        </div>
+      </div>
+
+      <header className="sticky top-0 z-40 border-b-2 border-[#D62828]/20 bg-white/95 shadow-md backdrop-blur">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5">
+          <a href="#inicio" className="flex h-20 w-72 items-center justify-center overflow-hidden transition hover:scale-105 md:h-24 md:w-80">
+            <img src="/logo-karventek.png" alt={EMPRESA.nombre} className="h-full w-full scale-[1.32] object-contain object-center" />
+          </a>
+          <nav className="hidden items-center gap-7 text-base font-bold text-[#0B2545] md:flex">
+            <a href="#vitrina" className="transition hover:text-[#D62828]">Vehículos</a>
+            <a href="#taller" className="transition hover:text-[#D62828]">Taller</a>
+            <a href="#cotizar" className="transition hover:text-[#D62828]">Cotizar</a>
+            <a href="#faq" className="transition hover:text-[#D62828]">Preguntas</a>
+            <a href="#contacto" className="transition hover:text-[#D62828]">Contacto</a>
           </nav>
-          <a href={linkWhatsapp(EMPRESA.whatsappTaller, "Hola Karventek, quiero agendar una hora de taller.")} target="_blank" rel="noreferrer" className="rounded-lg bg-[#D62828] px-4 py-2 text-sm font-semibold text-white hover:bg-red-700">Agendar hora</a>
+          <a href={linkWhatsapp(EMPRESA.whatsappTaller, "Hola Karventek, quiero agendar una hora de taller y consultar por el Kit de Emergencia de regalo.")} target="_blank" rel="noreferrer" className="rounded-xl bg-gradient-to-r from-[#D62828] to-red-600 px-6 py-3 text-base font-extrabold text-white shadow-lg shadow-red-600/30 transition hover:-translate-y-0.5 hover:from-red-700 hover:to-red-700">
+            Agendar hora →
+          </a>
         </div>
       </header>
 
@@ -198,10 +217,17 @@ export default function App() {
                   </div>
                 ))}
               </div>
-              {tabActual.notaTarifas && <p className="mt-3 text-xs leading-relaxed text-slate-600">{tabActual.notaTarifas}</p>}
+              {tabActual.notaTarifas && (
+                <p className="mt-3 text-xs leading-relaxed text-slate-600">{tabActual.notaTarifas}</p>
+              )}
             </details>
           )}
-          <a href={linkWhatsapp(EMPRESA.whatsappTaller, `Hola Karventek, quiero cotizar ${tabActual.titulo}.`)} target="_blank" rel="noreferrer" className="mt-6 inline-block rounded-lg bg-[#D62828] px-5 py-2.5 text-sm font-semibold text-white hover:bg-red-700">
+          <a
+            href={linkWhatsapp(EMPRESA.whatsappTaller, `Hola Karventek, quiero cotizar ${tabActual.titulo}.`)}
+            target="_blank"
+            rel="noreferrer"
+            className="mt-6 inline-block rounded-lg bg-[#D62828] px-5 py-2.5 text-sm font-semibold text-white hover:bg-red-700"
+          >
             Cotizar este servicio por WhatsApp
           </a>
         </div>
@@ -213,7 +239,14 @@ export default function App() {
             <h2 className="text-3xl font-extrabold text-[#0B2545]">Vehículos disponibles</h2>
             <div className="flex gap-2">
               {["Todos", "Manual", "Automático"].map((tipo) => (
-                <button key={tipo} type="button" onClick={() => setFiltroCaja(tipo)} className={`rounded-lg px-3.5 py-1.5 text-sm font-semibold ${filtroCaja === tipo ? "bg-[#0B2545] text-white" : "bg-slate-100 text-slate-700"}`}>
+                <button
+                  key={tipo}
+                  type="button"
+                  onClick={() => setFiltroCaja(tipo)}
+                  className={`rounded-lg px-3.5 py-1.5 text-sm font-semibold ${
+                    filtroCaja === tipo ? "bg-[#0B2545] text-white" : "bg-slate-100 text-slate-700"
+                  }`}
+                >
                   {tipo}
                 </button>
               ))}
@@ -295,7 +328,9 @@ export default function App() {
             <h3 className="text-base font-bold text-white">Atención directa</h3>
             <p className="mt-2">Taller: +56 9 7749 3609</p>
             <p>Compra y venta: +56 9 3752 5353</p>
-            <p>Correo: <a href={`mailto:${EMPRESA.correo}`} className="underline">{EMPRESA.correo}</a></p>
+            <p>
+              Correo: <a href={`mailto:${EMPRESA.correo}`} className="underline">{EMPRESA.correo}</a>
+            </p>
           </div>
           <div>
             <h3 className="text-base font-bold text-white">Redes</h3>
