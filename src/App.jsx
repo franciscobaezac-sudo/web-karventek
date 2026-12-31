@@ -43,15 +43,15 @@ export default function App() {
       <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-2">
           <a
-            href="#inicio"
-            className="flex h-16 w-48 items-center overflow-hidden md:h-20 md:w-60"
-          >
-            <img
-              src="/logo-karventek.png"
-              alt={EMPRESA.nombre}
-              className="h-full w-full origin-left scale-[1.8] object-contain"
-            />
-          </a>
+  href="#inicio"
+  className="flex h-16 w-64 items-center justify-center overflow-hidden md:h-20 md:w-72"
+>
+  <img
+    src="/logo-karventek.png"
+    alt={EMPRESA.nombre}
+    className="h-full w-full scale-[1.25] object-contain object-center"
+  />
+</a>
           <nav className="hidden items-center gap-6 text-sm font-medium text-[#0B2545] md:flex">
             <a href="#vitrina" className="hover:text-[#D62828]">
               Vehículos
