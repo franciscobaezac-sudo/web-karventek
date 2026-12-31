@@ -8,6 +8,9 @@ const DIRECCION_TEXTO =
 const serieFotos = (numero, letras) =>
   letras.split("").map((letra) => `/ig/trabajo-${numero}${letra}.jpg`);
 
+const fotosAuto = (numero, cantidad) =>
+  Array.from({ length: cantidad }, (_, i) => `/autos/auto-${numero} (${i + 1}).jpg`);
+
 export const EMPRESA = {
   nombre: "Karventek Automotriz",
   dominio: "www.karventek.cl",
@@ -146,15 +149,19 @@ export const SERVICIOS = [
 export const VEHICULOS = [
   {
     id: "kv-01",
-    marca: "Chevrolet",
-    modelo: "Sail 1.4 LT",
-    anio: 2019,
-    km: "78.000 km",
-    transmision: "Manual",
+    marca: "Infiniti",
+    modelo: "Q50 2.0 AUT",
+    anio: 2016,
+    km: "Consultar km",
+    transmision: "Automático",
     combustible: "Bencina",
-    precio: "$6.890.000",
+    color: "Azul",
+    procedencia: "Japón",
+    sello: "Sello verde",
+    precio: "Consultar valor",
     estado: "Disponible",
-    foto: "/autos/auto-1.webp",
+    foto: "/autos/auto-1 (1).jpg",
+    fotos: fotosAuto(1, 16),
   },
 ];
 
