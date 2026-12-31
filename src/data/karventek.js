@@ -27,14 +27,14 @@ export const SERVICIOS = [
     titulo: "Mantención por kilometraje",
     precio: "Desde $89.990",
     resumen:
-      "Cambio de aceite y filtros según pauta del fabricante, con soporte integral: revisión visual completa, salud de batería con instrumento, escáner profesional con informe, revisión de niveles y estado de líquidos medido con instrumentos.",
+      "Cambio de aceite y filtros según pauta del fabricante, con soporte integral e instrumentos. Incluye chequeo de niveles y escáner preventivo gratis a los 5.000 km o 6 meses.",
     puntos: [
       "Aceite y filtros según norma del fabricante",
       "Revisión visual completa y niveles al día",
       "Salud de batería medida con instrumento",
       "Escáner profesional con informe técnico",
       "Estado de líquidos evaluado con instrumentos",
-      "Acompañamiento y fotos claras por WhatsApp",
+      "Chequeo gratis a los 5.000 km o 6 meses",
     ],
   },
   {
@@ -42,14 +42,14 @@ export const SERVICIOS = [
     titulo: "Inspección Precompra",
     precio: "Desde $79.990",
     resumen:
-      "Evaluación integral en terreno para respaldar tu compra antes de cerrar trato: revisión visual completa, salud de batería y estado de líquidos con instrumentos, niveles y escáner profesional con informe.",
+      "Evaluación integral en terreno antes de cerrar trato (tope máximo $99.990 en toda la RM). Si el primer auto no te convence, tu 2ª inspección dentro del mismo mes tiene $15.000 de descuento.",
     puntos: [
       "Provincia de Talagante: $79.990 traslado incluido",
-      "Santiago según anillo: +$15.000 a +$30.000",
+      "Tope máximo en toda la RM: $99.990",
+      "2ª inspección en el mes: -$15.000 de dcto.",
       "Revisión visual completa y chequeo de niveles",
-      "Salud de batería medida con instrumento",
+      "Salud de batería y líquidos con instrumentos",
       "Escáner profesional con informe detallado",
-      "Estado de líquidos evaluado con instrumentos",
     ],
     tituloTarifas: "Ver valores de visita por sector (Región Metropolitana)",
     tarifas: [
@@ -64,30 +64,27 @@ export const SERVICIOS = [
         valor: "$94.990",
       },
       {
-        sector: "Santiago centro y pericentro (Santiago, Estación Central, Quinta Normal, La Florida, Puente Alto, Macul, Ñuñoa)",
-        detalle: "Adicional traslado +$20.000",
+        sector: "Resto de Santiago (Centro, Sur, Oriente y Norte de la RM)",
+        detalle: "Tarifa tope preferencial (+$20.000)",
         valor: "$99.990",
       },
-      {
-        sector: "Sector oriente y norte lejano (Providencia, Las Condes, Vitacura, Lo Barnechea, Huechuraba, Quilicura, Colina)",
-        detalle: "Adicional traslado +$25.000 a +$30.000",
-        valor: "$104.990 a $109.990",
-      },
     ],
+    notaTarifas:
+      "Beneficio comprador seguro: si descartas el primer vehículo tras nuestro informe, obtienes $15.000 de descuento en la segunda inspección realizada dentro del mismo mes.",
   },
   {
     id: "diagnostico",
     titulo: "Diagnóstico por Falla",
     precio: "$45.000",
     resumen:
-      "Apoyo técnico completo frente a ruidos, vibraciones, testigos encendidos o fallas eléctricas: revisión visual completa, niveles, salud de batería y estado de líquidos con instrumentos, más escáner profesional con informe antes de presupuestar.",
+      "Apoyo técnico completo frente a ruidos, vibraciones, testigos encendidos o fallas eléctricas. Si reparas con nosotros dentro de 15 días, abonamos $20.000 directo a tu presupuesto.",
     puntos: [
+      "$20.000 abonables si reparas en 15 días",
       "Escáner profesional con informe de códigos",
       "Revisión visual completa y chequeo de niveles",
       "Salud de batería medida con instrumento",
       "Estado de líquidos evaluado con instrumentos",
-      "Presupuesto transparente antes de reparar",
-      "Alternativas de repuestos originales o alternativos",
+      "Repuestos originales o alternativos a elección",
     ],
   },
   {
@@ -95,9 +92,9 @@ export const SERVICIOS = [
     titulo: "Diagnóstico y Frenos",
     precio: "Desde $28.900",
     resumen:
-      "Medición real de pastillas, discos y estado del líquido de frenos para cambiar solo lo necesario.",
+      "Medición real de pastillas, discos y estado del líquido de frenos para cambiar solo lo necesario. Descontamos el 100% de la revisión si realizas el cambio de pastillas o discos con nosotros.",
     puntos: [
-      "Revisión de desgaste por rueda",
+      "100% descontable al cambiar pastillas o discos",
       "Prueba de humedad en líquido con instrumento",
       "Garantía en mano de obra",
     ],
@@ -107,9 +104,9 @@ export const SERVICIOS = [
     titulo: "Retiro y Traslado (Carro Romano)",
     precio: "Desde $20.000",
     resumen:
-      "Carro tipo romano propio con valor preferencial para clientes de taller. Para automáticos que requieren cama baja o tracción AWD/4x4, coordinamos grúa rampa con proveedor externo.",
+      "Carro tipo romano propio con tarifa preferencial para clientes de taller y retiro gratis dentro de Talagante en trabajos sobre $180.000. Para automáticos que requieren cama baja o AWD/4x4, coordinamos grúa rampa externa.",
     puntos: [
-      "Talagante $20.000 · Peñaflor/El Monte/Isla $25.000",
+      "Retiro gratis en Talagante sobre $180.000",
       "15% dcto. en el segundo tramo (retiro + entrega)",
       "Automáticos/AWD: coordinación con grúa rampa externa",
     ],
@@ -117,7 +114,7 @@ export const SERVICIOS = [
     tarifas: [
       {
         sector: "Talagante urbano y Condominio Santa Isabel",
-        detalle: "Solo traslado: $30.000",
+        detalle: "Gratis en órdenes sobre $180.000 · Solo traslado: $30.000",
         valor: "$20.000 cliente taller",
       },
       {
@@ -132,13 +129,13 @@ export const SERVICIOS = [
       },
       {
         sector: "Maipú, Cerrillos y San Bernardo",
-        detalle: "Solo traslado: $60.000",
-        valor: "$45.000 cliente taller",
+        detalle: "Solo traslado: $50.000",
+        valor: "$35.000 cliente taller",
       },
       {
         sector: "Resto de Santiago (+ $1.000 por km extra)",
-        detalle: "Solo traslado: desde $70.000",
-        valor: "Desde $55.000 taller",
+        detalle: "Solo traslado: desde $65.000",
+        valor: "Desde $50.000 taller",
       },
     ],
     notaTarifas:
