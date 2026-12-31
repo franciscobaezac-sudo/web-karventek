@@ -1,37 +1,3 @@
-import { useEffect, useState } from "react";
-import { EMPRESA, SERVICIOS, VEHICULOS, POSTS_INSTAGRAM, PREGUNTAS_FRECUENTES, linkWhatsapp } from "./data/karventek";
-
-function TarjetaTrabajo({ post }) {
-  const lista = post.archivos || [];
-  const [indice, setIndice] = useState(0);
-  useEffect(() => {
-    if (lista.length <= 1) return;
-    const reloj = setInterval(() => setIndice((a) => (a + 1) % lista.length), 3000);
-    return () => clearInterval(reloj);
-  }, [lista.length]);
-  const actual = lista[indice] || "";
-  const esVideo = actual.toLowerCase().endsWith(".mp4");
-  return (
-    <a href={post.url} target="_blank" rel="noreferrer" className="overflow-hidden rounded-2xl border border-slate-200 bg-[#F8FAFC] transition hover:shadow-md">
-      <div className="relative aspect-square w-full overflow-hidden bg-slate-200">
-        {esVideo ? (
-          <video key={actual} src={actual} autoPlay loop muted playsInline className="h-full w-full object-cover" />
-        ) : (
-          <img src={actual} alt={post.titulo} className="h-full w-full object-cover transition-opacity duration-500" />
-        )}
-        {lista.length > 1 && (
-          <div className="absolute bottom-3 left-0 right-0 flex justify-center gap-1.5">
-            {lista.map((ruta, i) => (
-              <span key={ruta} className={`h-2 rounded-full transition-all ${i === indice ? "w-5 bg-[#D62828]" : "w-2 bg-white/80"}`} />
-            ))}
-          </div>
-        )}
-      </div>
-      <p className="p-4 text-sm font-semibold text-[#0B2545]">{post.titulo}</p>
-    </a>
-  );
-}
-
 export default function App() {
   const [servicioActivo, setServicioActivo] = useState(SERVICIOS[0].id);
   const [filtroCaja, setFiltroCaja] = useState("Todos");
@@ -146,29 +112,7 @@ export default function App() {
           </div>
           <div className="mt-8 grid gap-6 md:grid-cols-3">
             {autosFiltrados.map((auto) => (
-              <article key={auto.id} className="overflow-hidden rounded-2xl border border-slate-200 bg-[#F8FAFC]">
-                <img src={auto.foto} alt={`${auto.marca} ${auto.modelo}`} className="aspect-video w-full object-cover" />
-                <div className="p-5">
-                  <span className="text-xs font-bold uppercase text-[#D62828]">{auto.estado}</span>
-                  <h3 className="mt-1 text-lg font-bold text-[#0B2545]">
-                    {auto.marca} {auto.modelo} ({auto.anio})
-                  </h3>
-                  <p className="mt-1 text-xs text-slate-600">
-                    {auto.km} · {auto.transmision} · {auto.combustible}
-                  </p>
-                  <p className="mt-3 text-xl font-extrabold text-[#0B2545]">
-                    {auto.precio}
-                  </p>
-                  <a
-                    href={linkWhatsapp(EMPRESA.whatsappVentas, `Hola Karventek, consulto por ${auto.marca} ${auto.modelo} ${auto.anio} (${auto.precio}).`)}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="mt-4 block rounded-lg bg-[#D62828] py-2.5 text-center text-sm font-semibold text-white hover:bg-red-700"
-                  >
-                    Consultar por este auto
-                  </a>
-                </div>
-              </article>
+              <TarjetaAuto key={auto.id} auto={auto} />
             ))}
           </div>
         </div>
@@ -242,10 +186,7 @@ export default function App() {
             <h3 className="text-base font-bold text-white">Atención directa</h3>
             <p className="mt-2">Taller: +56 9 7749 3609</p>
             <p>Compra y venta: +56 9 3752 5353</p>
-            <p>
-              Correo:{" "}
-              <a href={`mailto:${EMPRESA.correo}`} className="underline">{EMPRESA.correo}</a>
-            </p>
+            <p>Correo: <a href={`mailto:${EMPRESA.correo}`} className="underline">{EMPRESA.correo}</a></p>
           </div>
           <div>
             <h3 className="text-base font-bold text-white">Redes</h3>
