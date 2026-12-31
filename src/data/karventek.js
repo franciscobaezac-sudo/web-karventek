@@ -87,19 +87,29 @@ export const VEHICULOS = [
 export const POSTS_INSTAGRAM = [
   {
     id: "ig-1",
-    imagen: "/ig/trabajo-1.webp",
+    archivos: [
+      "/ig/trabajo-1a.jpg",
+      "/ig/trabajo-1b.jpg",
+      "/ig/trabajo-1c.jpg",
+    ],
     titulo: "Mantención completa con respaldo fotográfico",
     url: `${BASE_IG}/`,
   },
   {
     id: "ig-2",
-    imagen: "/ig/trabajo-2.webp",
+    archivos: [
+      "/ig/trabajo-2a.jpg",
+      "/ig/trabajo-2b.jpg",
+    ],
     titulo: "Inspección precompra antes de cerrar trato",
     url: `${BASE_IG}/`,
   },
   {
     id: "ig-3",
-    imagen: "/ig/trabajo-3.webp",
+    archivos: [
+      "/ig/trabajo-3a.jpg",
+      "/ig/trabajo-3b.jpg",
+    ],
     titulo: "Nuevo ingreso revisado en taller",
     url: `${BASE_IG}/`,
   },
