@@ -1,3 +1,96 @@
+import { useEffect, useState } from "react";
+import {
+  EMPRESA,
+  SERVICIOS,
+  VEHICULOS,
+  POSTS_INSTAGRAM,
+  PREGUNTAS_FRECUENTES,
+  linkWhatsapp,
+} from "./data/karventek";
+
+function TarjetaTrabajo({ post }) {
+  const lista = post.archivos || [];
+  const [indice, setIndice] = useState(0);
+  useEffect(() => {
+    if (lista.length <= 1) return;
+    const reloj = setInterval(() => setIndice((a) => (a + 1) % lista.length), 3000);
+    return () => clearInterval(reloj);
+  }, [lista.length]);
+  const actual = lista[indice] || "";
+  const esVideo = actual.toLowerCase().endsWith(".mp4");
+  return (
+    <a href={post.url} target="_blank" rel="noreferrer" className="overflow-hidden rounded-2xl border border-slate-200 bg-[#F8FAFC] transition hover:shadow-md">
+      <div className="relative aspect-square w-full overflow-hidden bg-slate-200">
+        {esVideo ? (
+          <video key={actual} src={actual} autoPlay loop muted playsInline className="h-full w-full object-cover" />
+        ) : (
+          <img src={actual} alt={post.titulo} className="h-full w-full object-cover transition-opacity duration-500" />
+        )}
+        {lista.length > 1 && (
+          <div className="absolute bottom-3 left-0 right-0 flex justify-center gap-1.5">
+            {lista.map((ruta, i) => (
+              <span key={ruta} className={`h-2 rounded-full transition-all ${i === indice ? "w-5 bg-[#D62828]" : "w-2 bg-white/80"}`} />
+            ))}
+          </div>
+        )}
+      </div>
+      <p className="p-4 text-sm font-semibold text-[#0B2545]">{post.titulo}</p>
+    </a>
+  );
+}
+
+function TarjetaAuto({ auto }) {
+  const lista = auto.fotos?.length ? auto.fotos : [auto.foto];
+  const [indice, setIndice] = useState(0);
+  const estadoNorm = (auto.estado || "Disponible").toLowerCase();
+  const esVendido = estadoNorm === "vendido";
+  const esReservado = estadoNorm === "reservado";
+  useEffect(() => {
+    if (lista.length <= 1 || esVendido) return;
+    const reloj = setInterval(() => setIndice((a) => (a + 1) % lista.length), 3000);
+    return () => clearInterval(reloj);
+  }, [lista.length, esVendido]);
+  const estiloBadge = esVendido
+    ? "bg-[#D62828] text-white"
+    : esReservado
+      ? "bg-amber-500 text-white"
+      : "bg-emerald-600 text-white";
+  const textoBadge = esVendido ? "VENDIDO" : esReservado ? "RESERVADO" : "DISPONIBLE";
+  const mensajeWa = esVendido
+    ? `Hola Karventek, vi que se vendió el ${auto.marca} ${auto.modelo} ${auto.anio}. Avísenme si ingresa uno similar.`
+    : `Hola Karventek, consulto por ${auto.marca} ${auto.modelo} ${auto.anio} (${auto.precio}).`;
+  return (
+    <article className="overflow-hidden rounded-2xl border border-slate-200 bg-[#F8FAFC] shadow-sm transition hover:shadow-md">
+      <div className="relative aspect-video w-full overflow-hidden bg-slate-200">
+        <img src={lista[indice]} alt={`${auto.marca} ${auto.modelo}`} className={`h-full w-full object-cover transition ${esVendido ? "grayscale-[45%] brightness-90" : ""}`} />
+        <span className={`absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-extrabold tracking-wider shadow-md ${estiloBadge}`}>
+          <span className={`h-2 w-2 rounded-full bg-white ${!esVendido ? "animate-pulse" : ""}`} />
+          {textoBadge}
+        </span>
+        {lista.length > 1 && (
+          <span className="absolute bottom-2 right-2 rounded-full bg-black/60 px-2.5 py-0.5 text-[11px] font-semibold text-white">
+            {indice + 1} / {lista.length}
+          </span>
+        )}
+      </div>
+      <div className="p-5">
+        <h3 className="text-lg font-bold text-[#0B2545]">{auto.marca} {auto.modelo} ({auto.anio})</h3>
+        <p className="mt-1 text-xs text-slate-600">{auto.km} · {auto.transmision} · {auto.combustible}</p>
+        {auto.color && (
+          <p className="mt-0.5 text-xs text-slate-500">{auto.color} · {auto.procedencia} · {auto.sello}</p>
+        )}
+        <p className={`mt-3 text-xl font-extrabold ${esVendido ? "text-slate-400 line-through" : "text-[#0B2545]"}`}>
+          {auto.precio}
+        </p>
+        <a href={linkWhatsapp(EMPRESA.whatsappVentas, mensajeWa)} target="_blank" rel="noreferrer" className={`mt-4 block rounded-lg py-2.5 text-center text-sm font-semibold text-white ${esVendido ? "bg-[#0B2545] hover:bg-slate-800" : "bg-[#D62828] hover:bg-red-700"}`}>
+          {esVendido ? "Avísame si llega otro similar" : "Consultar por este auto"}
+        </a>
+      </div>
+    </article>
+  );
+}
+
+
 export default function App() {
   const [servicioActivo, setServicioActivo] = useState(SERVICIOS[0].id);
   const [filtroCaja, setFiltroCaja] = useState("Todos");
