@@ -1,12 +1,5 @@
 import { useEffect, useState } from "react";
-import {
-  EMPRESA,
-  SERVICIOS,
-  VEHICULOS,
-  POSTS_INSTAGRAM,
-  PREGUNTAS_FRECUENTES,
-  linkWhatsapp,
-} from "./data/karventek";
+import { EMPRESA, SERVICIOS, VEHICULOS, POSTS_INSTAGRAM, PREGUNTAS_FRECUENTES, linkWhatsapp } from "./data/karventek";
 
 function TarjetaTrabajo({ post }) {
   const lista = post.archivos || [];
@@ -89,8 +82,6 @@ function TarjetaAuto({ auto }) {
     </article>
   );
 }
-
-
 export default function App() {
   const [servicioActivo, setServicioActivo] = useState(SERVICIOS[0].id);
   const [filtroCaja, setFiltroCaja] = useState("Todos");
@@ -123,22 +114,47 @@ export default function App() {
         </div>
       </header>
 
-      <section id="inicio" className="bg-[#0B2545] text-white">
-        <div className="mx-auto max-w-6xl px-4 py-16">
-          <p className="text-xs font-bold uppercase tracking-widest text-red-400">Automotora y Servicio Técnico Multimarca · Talagante</p>
-          <h1 className="mt-2 max-w-2xl text-4xl font-extrabold leading-tight md:text-5xl">Todo para tu auto, en un solo lugar.</h1>
-          <p className="mt-4 max-w-xl text-slate-200">Te explicamos cada trabajo sin tecnicismos y con fotos reales. Compra un usado revisado o mantén tu vehículo con respaldo.</p>
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
-            <div className="rounded-2xl bg-white p-7 text-slate-900 shadow-lg">
-              <span className="text-xs font-bold uppercase text-[#D62828]">Compra y Venta</span>
+      <section id="inicio" className="relative overflow-hidden bg-gradient-to-b from-[#0B2545] via-[#0B2545] to-[#071930] text-white">
+        <div className="mx-auto max-w-6xl px-4 py-16 text-center md:py-20">
+          <span className="inline-flex items-center gap-2 rounded-full border border-red-400/30 bg-red-500/15 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-red-300">
+            <span className="h-2 w-2 animate-pulse rounded-full bg-red-400" />
+            Automotora y Servicio Técnico Multimarca · Talagante
+          </span>
+          <h1 className="mx-auto mt-5 max-w-3xl text-4xl font-extrabold leading-tight tracking-tight md:text-6xl">
+            Todo para tu auto, <span className="text-red-400">en un solo lugar.</span>
+          </h1>
+          <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-200 md:text-lg">
+            Te explicamos cada trabajo sin tecnicismos, con mediciones reales por instrumento y fotos por WhatsApp. Compra un seminuevo revisado o mantén tu vehículo con garantía y respaldo.
+          </p>
+          <div className="mx-auto mt-8 grid max-w-4xl grid-cols-2 gap-3 text-left md:grid-cols-4">
+            <div className="rounded-xl border border-white/10 bg-white/5 p-3.5 backdrop-blur">
+              <p className="text-xs font-extrabold text-red-400">01 · INSTRUMENTOS</p>
+              <p className="mt-1 text-xs font-semibold text-white">Escáner con informe, batería y líquidos medidos</p>
+            </div>
+            <div className="rounded-xl border border-white/10 bg-white/5 p-3.5 backdrop-blur">
+              <p className="text-xs font-extrabold text-red-400">02 · TRANSPARENCIA</p>
+              <p className="mt-1 text-xs font-semibold text-white">Fotos reales y aprobación previa por WhatsApp</p>
+            </div>
+            <div className="rounded-xl border border-white/10 bg-white/5 p-3.5 backdrop-blur">
+              <p className="text-xs font-extrabold text-red-400">03 · PRECOMPRA RM</p>
+              <p className="mt-1 text-xs font-semibold text-white">$79.990 en Talagante · Tope $99.990 toda la RM</p>
+            </div>
+            <div className="rounded-xl border border-white/10 bg-white/5 p-3.5 backdrop-blur">
+              <p className="text-xs font-extrabold text-red-400">04 · CARRO ROMANO</p>
+              <p className="mt-1 text-xs font-semibold text-white">Retiro gratis en Talagante sobre $180.000</p>
+            </div>
+          </div>
+          <div className="mt-10 grid gap-6 text-left md:grid-cols-2">
+            <div className="rounded-2xl bg-white p-7 text-slate-900 shadow-xl">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#D62828]">Compra y Venta</span>
               <h2 className="mt-1 text-2xl font-bold text-[#0B2545]">Compra tu seminuevo</h2>
-              <p className="mt-2 text-sm text-slate-600">Unidades revisadas mecánicamente y documentación lista para transferir.</p>
+              <p className="mt-2 text-sm text-slate-600">Unidades revisadas mecánicamente, historial verificado y documentación lista para transferir.</p>
               <a href="#vitrina" className="mt-5 inline-block rounded-lg bg-[#0B2545] px-5 py-2.5 text-sm font-semibold text-white hover:bg-slate-800">Ver vitrina de autos →</a>
             </div>
-            <div className="rounded-2xl border border-white/15 bg-white/10 p-7 text-white backdrop-blur">
-              <span className="text-xs font-bold uppercase text-red-400">Taller Mecánico</span>
+            <div className="rounded-2xl border border-white/15 bg-white/10 p-7 text-white shadow-xl backdrop-blur">
+              <span className="text-xs font-bold uppercase tracking-wider text-red-400">Taller Mecánico</span>
               <h2 className="mt-1 text-2xl font-bold">Mantén y repara tu auto</h2>
-              <p className="mt-2 text-sm text-slate-200">Mantención por kilometraje, escáner, frenos e inspección precompra con evidencia fotográfica.</p>
+              <p className="mt-2 text-sm text-slate-200">Mantención desde $89.990, escáner, frenos e inspección precompra con evidencia fotográfica y chequeo preventivo incluido.</p>
               <a href="#taller" className="mt-5 inline-block rounded-lg bg-[#D62828] px-5 py-2.5 text-sm font-semibold text-white hover:bg-red-700">Ver servicios y valores →</a>
             </div>
           </div>
