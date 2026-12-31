@@ -4,6 +4,7 @@ import {
   SERVICIOS,
   VEHICULOS,
   POSTS_INSTAGRAM,
+  PREGUNTAS_FRECUENTES,
   linkWhatsapp,
 } from "./data/karventek";
 
@@ -43,31 +44,21 @@ export default function App() {
       <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-2">
           <a
-  href="#inicio"
-  className="flex h-16 w-64 items-center justify-center overflow-hidden md:h-20 md:w-72"
->
-  <img
-    src="/logo-karventek.png"
-    alt={EMPRESA.nombre}
-    className="h-full w-full scale-[1.25] object-contain object-center"
-  />
-</a>
+            href="#inicio"
+            className="flex h-16 w-64 items-center justify-center overflow-hidden md:h-20 md:w-72"
+          >
+            <img
+              src="/logo-karventek.png"
+              alt={EMPRESA.nombre}
+              className="h-full w-full scale-[1.25] object-contain object-center"
+            />
+          </a>
           <nav className="hidden items-center gap-6 text-sm font-medium text-[#0B2545] md:flex">
-            <a href="#vitrina" className="hover:text-[#D62828]">
-              Vehículos
-            </a>
-            <a href="#taller" className="hover:text-[#D62828]">
-              Taller
-            </a>
-            <a href="#cotizar" className="hover:text-[#D62828]">
-              Cotizar
-            </a>
-            <a href="#instagram" className="hover:text-[#D62828]">
-              Instagram
-            </a>
-            <a href="#contacto" className="hover:text-[#D62828]">
-              Contacto
-            </a>
+            <a href="#vitrina" className="hover:text-[#D62828]">Vehículos</a>
+            <a href="#taller" className="hover:text-[#D62828]">Taller</a>
+            <a href="#cotizar" className="hover:text-[#D62828]">Cotizar</a>
+            <a href="#faq" className="hover:text-[#D62828]">Preguntas</a>
+            <a href="#contacto" className="hover:text-[#D62828]">Contacto</a>
           </nav>
           <a
             href={linkWhatsapp(
@@ -86,26 +77,20 @@ export default function App() {
       <section id="inicio" className="bg-[#0B2545] text-white">
         <div className="mx-auto max-w-6xl px-4 py-16">
           <p className="text-xs font-bold uppercase tracking-widest text-red-400">
-            Automotora y Servicio Técnico Multimarca
+            Automotora y Servicio Técnico Multimarca · Talagante
           </p>
           <h1 className="mt-2 max-w-2xl text-4xl font-extrabold leading-tight md:text-5xl">
             Todo para tu auto, en un solo lugar.
           </h1>
           <p className="mt-4 max-w-xl text-slate-200">
-            Te explicamos cada trabajo sin tecnicismos y con fotos reales.
-            Compra un usado revisado o mantén tu vehículo con respaldo.
+            Te explicamos cada trabajo sin tecnicismos y con fotos reales. Compra un usado revisado o mantén tu vehículo con respaldo.
           </p>
           <div className="mt-10 grid gap-6 md:grid-cols-2">
             <div className="rounded-2xl bg-white p-7 text-slate-900 shadow-lg">
-              <span className="text-xs font-bold uppercase text-[#D62828]">
-                Compra y Venta
-              </span>
-              <h2 className="mt-1 text-2xl font-bold text-[#0B2545]">
-                Compra tu seminuevo
-              </h2>
+              <span className="text-xs font-bold uppercase text-[#D62828]">Compra y Venta</span>
+              <h2 className="mt-1 text-2xl font-bold text-[#0B2545]">Compra tu seminuevo</h2>
               <p className="mt-2 text-sm text-slate-600">
-                Unidades revisadas mecánicamente y documentación lista para
-                transferir.
+                Unidades revisadas mecánicamente y documentación lista para transferir.
               </p>
               <a
                 href="#vitrina"
@@ -115,15 +100,10 @@ export default function App() {
               </a>
             </div>
             <div className="rounded-2xl border border-white/15 bg-white/10 p-7 text-white backdrop-blur">
-              <span className="text-xs font-bold uppercase text-red-400">
-                Taller Mecánico
-              </span>
-              <h2 className="mt-1 text-2xl font-bold">
-                Mantén y repara tu auto
-              </h2>
+              <span className="text-xs font-bold uppercase text-red-400">Taller Mecánico</span>
+              <h2 className="mt-1 text-2xl font-bold">Mantén y repara tu auto</h2>
               <p className="mt-2 text-sm text-slate-200">
-                Mantención por kilometraje, escáner, frenos e inspección
-                precompra con evidencia fotográfica.
+                Mantención por kilometraje, escáner, frenos e inspección precompra con evidencia fotográfica.
               </p>
               <a
                 href="#taller"
@@ -137,9 +117,7 @@ export default function App() {
       </section>
 
       <section id="taller" className="mx-auto max-w-6xl px-4 py-16">
-        <h2 className="text-3xl font-extrabold text-[#0B2545]">
-          Servicios del taller
-        </h2>
+        <h2 className="text-3xl font-extrabold text-[#0B2545]">Servicios del taller</h2>
         <div className="mt-6 flex flex-wrap gap-2">
           {SERVICIOS.map((s) => (
             <button
@@ -158,9 +136,7 @@ export default function App() {
         </div>
         <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <h3 className="text-2xl font-bold text-[#0B2545]">
-              {tabActual.titulo}
-            </h3>
+            <h3 className="text-2xl font-bold text-[#0B2545]">{tabActual.titulo}</h3>
             <span className="rounded-full bg-red-50 px-4 py-1 text-sm font-bold text-[#D62828]">
               {tabActual.precio}
             </span>
@@ -190,9 +166,7 @@ export default function App() {
       <section id="vitrina" className="bg-white py-16">
         <div className="mx-auto max-w-6xl px-4">
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <h2 className="text-3xl font-extrabold text-[#0B2545]">
-              Vehículos disponibles
-            </h2>
+            <h2 className="text-3xl font-extrabold text-[#0B2545]">Vehículos disponibles</h2>
             <div className="flex gap-2">
               {["Todos", "Manual", "Automático"].map((tipo) => (
                 <button
@@ -200,9 +174,7 @@ export default function App() {
                   type="button"
                   onClick={() => setFiltroCaja(tipo)}
                   className={`rounded-lg px-3.5 py-1.5 text-sm font-semibold ${
-                    filtroCaja === tipo
-                      ? "bg-[#0B2545] text-white"
-                      : "bg-slate-100 text-slate-700"
+                    filtroCaja === tipo ? "bg-[#0B2545] text-white" : "bg-slate-100 text-slate-700"
                   }`}
                 >
                   {tipo}
@@ -222,18 +194,14 @@ export default function App() {
                   className="aspect-video w-full object-cover"
                 />
                 <div className="p-5">
-                  <span className="text-xs font-bold uppercase text-[#D62828]">
-                    {auto.estado}
-                  </span>
+                  <span className="text-xs font-bold uppercase text-[#D62828]">{auto.estado}</span>
                   <h3 className="mt-1 text-lg font-bold text-[#0B2545]">
                     {auto.marca} {auto.modelo} ({auto.anio})
                   </h3>
                   <p className="mt-1 text-xs text-slate-600">
                     {auto.km} · {auto.transmision} · {auto.combustible}
                   </p>
-                  <p className="mt-3 text-xl font-extrabold text-[#0B2545]">
-                    {auto.precio}
-                  </p>
+                  <p className="mt-3 text-xl font-extrabold text-[#0B2545]">{auto.precio}</p>
                   <a
                     href={linkWhatsapp(
                       EMPRESA.whatsappVentas,
@@ -309,11 +277,42 @@ export default function App() {
         </div>
       </section>
 
+      <section id="faq" className="mx-auto max-w-4xl px-4 py-16">
+        <h2 className="text-3xl font-extrabold text-[#0B2545]">
+          Preguntas frecuentes
+        </h2>
+        <div className="mt-6 space-y-3">
+          {PREGUNTAS_FRECUENTES.map((item) => (
+            <details
+              key={item.pregunta}
+              className="group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+            >
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-bold text-[#0B2545] md:text-base">
+                <span>{item.pregunta}</span>
+                <span className="text-lg font-extrabold text-[#D62828] transition group-open:rotate-45">
+                  +
+                </span>
+              </summary>
+              <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                {item.respuesta}
+              </p>
+            </details>
+          ))}
+        </div>
+      </section>
+
       <footer id="contacto" className="bg-[#0B2545] py-12 text-slate-200">
         <div className="mx-auto grid max-w-6xl gap-8 px-4 text-sm md:grid-cols-3">
           <div>
             <h3 className="text-base font-bold text-white">{EMPRESA.nombre}</h3>
             <p className="mt-2">{EMPRESA.horario}</p>
+            <p className="mt-1 font-semibold text-white">{EMPRESA.direccion}</p>
+            <iframe
+              title="Ubicación Karventek Automotriz"
+              src={EMPRESA.mapaEmbed}
+              className="mt-3 h-36 w-full rounded-xl border-0"
+              loading="lazy"
+            />
           </div>
           <div>
             <h3 className="text-base font-bold text-white">Atención directa</h3>
