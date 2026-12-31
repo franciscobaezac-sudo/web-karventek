@@ -27,11 +27,14 @@ export const SERVICIOS = [
     titulo: "Mantención por kilometraje",
     precio: "Desde $89.990",
     resumen:
-      "Cambio de aceite, filtros y revisión de puntos de seguridad según pauta del fabricante.",
+      "Cambio de aceite y filtros según pauta del fabricante, con soporte integral: revisión visual completa, salud de batería con instrumento, escáner profesional con informe, revisión de niveles y estado de líquidos medido con instrumentos.",
     puntos: [
-      "Aceite según norma del fabricante",
-      "Filtros de aceite, aire y cabina",
-      "Informe con fotos por WhatsApp",
+      "Aceite y filtros según norma del fabricante",
+      "Revisión visual completa y niveles al día",
+      "Salud de batería medida con instrumento",
+      "Escáner profesional con informe técnico",
+      "Estado de líquidos evaluado con instrumentos",
+      "Acompañamiento y fotos claras por WhatsApp",
     ],
   },
   {
@@ -39,11 +42,37 @@ export const SERVICIOS = [
     titulo: "Inspección Precompra",
     precio: "Desde $79.990",
     resumen:
-      "Revisión completa en terreno antes de comprar un usado. Incluye traslado sin costo en la Provincia de Talagante; para Provincia de Santiago y sectores más alejados aplicamos un adicional acotado por distancia.",
+      "Evaluación integral en terreno para respaldar tu compra antes de cerrar trato: revisión visual completa, salud de batería y estado de líquidos con instrumentos, niveles y escáner profesional con informe.",
     puntos: [
-      "Sin recargo en Provincia de Talagante",
-      "Provincia de Santiago: adicional traslado según comuna",
-      "Escáner, frenos, fugas e informe con fotos",
+      "Provincia de Talagante: $79.990 traslado incluido",
+      "Santiago según anillo: +$15.000 a +$30.000",
+      "Revisión visual completa y chequeo de niveles",
+      "Salud de batería medida con instrumento",
+      "Escáner profesional con informe detallado",
+      "Estado de líquidos evaluado con instrumentos",
+    ],
+    tituloTarifas: "Ver valores de visita por sector (Región Metropolitana)",
+    tarifas: [
+      {
+        sector: "Provincia de Talagante (Talagante, Peñaflor, El Monte, Isla de Maipo, Padre Hurtado)",
+        detalle: "Traslado incluido ($0)",
+        valor: "$79.990",
+      },
+      {
+        sector: "Anillo cercano (Maipú, Cerrillos, Melipilla, Calera de Tango, San Bernardo)",
+        detalle: "Adicional traslado +$15.000",
+        valor: "$94.990",
+      },
+      {
+        sector: "Santiago centro y pericentro (Santiago, Estación Central, Quinta Normal, La Florida, Puente Alto, Macul, Ñuñoa)",
+        detalle: "Adicional traslado +$20.000",
+        valor: "$99.990",
+      },
+      {
+        sector: "Sector oriente y norte lejano (Providencia, Las Condes, Vitacura, Lo Barnechea, Huechuraba, Quilicura, Colina)",
+        detalle: "Adicional traslado +$25.000 a +$30.000",
+        valor: "$104.990 a $109.990",
+      },
     ],
   },
   {
@@ -51,11 +80,14 @@ export const SERVICIOS = [
     titulo: "Diagnóstico por Falla",
     precio: "$45.000",
     resumen:
-      "Detección precisa de ruidos, vibraciones, testigos en tablero o problemas eléctricos.",
+      "Apoyo técnico completo frente a ruidos, vibraciones, testigos encendidos o fallas eléctricas: revisión visual completa, niveles, salud de batería y estado de líquidos con instrumentos, más escáner profesional con informe antes de presupuestar.",
     puntos: [
-      "Lectura de códigos y datos en vivo",
-      "Presupuesto detallado antes de reparar",
-      "Repuestos originales o alternativos",
+      "Escáner profesional con informe de códigos",
+      "Revisión visual completa y chequeo de niveles",
+      "Salud de batería medida con instrumento",
+      "Estado de líquidos evaluado con instrumentos",
+      "Presupuesto transparente antes de reparar",
+      "Alternativas de repuestos originales o alternativos",
     ],
   },
   {
@@ -66,9 +98,51 @@ export const SERVICIOS = [
       "Medición real de pastillas, discos y estado del líquido de frenos para cambiar solo lo necesario.",
     puntos: [
       "Revisión de desgaste por rueda",
-      "Prueba de humedad en líquido",
+      "Prueba de humedad en líquido con instrumento",
       "Garantía en mano de obra",
     ],
+  },
+  {
+    id: "traslado",
+    titulo: "Retiro y Traslado (Carro Romano)",
+    precio: "Desde $20.000",
+    resumen:
+      "Carro tipo romano propio con valor preferencial para clientes de taller. Para automáticos que requieren cama baja o tracción AWD/4x4, coordinamos grúa rampa con proveedor externo.",
+    puntos: [
+      "Talagante $20.000 · Peñaflor/El Monte/Isla $25.000",
+      "15% dcto. en el segundo tramo (retiro + entrega)",
+      "Automáticos/AWD: coordinación con grúa rampa externa",
+    ],
+    tituloTarifas: "Ver valores por tramo en carro tipo romano (solo ida)",
+    tarifas: [
+      {
+        sector: "Talagante urbano y Condominio Santa Isabel",
+        detalle: "Solo traslado: $30.000",
+        valor: "$20.000 cliente taller",
+      },
+      {
+        sector: "Peñaflor, El Monte e Isla de Maipo",
+        detalle: "Solo traslado: $35.000",
+        valor: "$25.000 cliente taller",
+      },
+      {
+        sector: "Padre Hurtado, Calera de Tango y Melipilla",
+        detalle: "Solo traslado: $45.000",
+        valor: "$35.000 cliente taller",
+      },
+      {
+        sector: "Maipú, Cerrillos y San Bernardo",
+        detalle: "Solo traslado: $60.000",
+        valor: "$45.000 cliente taller",
+      },
+      {
+        sector: "Resto de Santiago (+ $1.000 por km extra)",
+        detalle: "Solo traslado: desde $70.000",
+        valor: "Desde $55.000 taller",
+      },
+    ],
+    notaTarifas:
+      "Autos automáticos de tracción trasera, AWD / 4x4 permanente, híbridos/eléctricos o con caja trabada en P requieren grúa rampa (cama baja), la cual coordinamos con proveedor externo de confianza.",
   },
 ];
 

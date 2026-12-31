@@ -1,35 +1,18 @@
 import { useEffect, useState } from "react";
-import {
-  EMPRESA,
-  SERVICIOS,
-  VEHICULOS,
-  POSTS_INSTAGRAM,
-  PREGUNTAS_FRECUENTES,
-  linkWhatsapp,
-} from "./data/karventek";
+import { EMPRESA, SERVICIOS, VEHICULOS, POSTS_INSTAGRAM, PREGUNTAS_FRECUENTES, linkWhatsapp } from "./data/karventek";
 
 function TarjetaTrabajo({ post }) {
   const lista = post.archivos || [];
   const [indice, setIndice] = useState(0);
-
   useEffect(() => {
     if (lista.length <= 1) return;
-    const reloj = setInterval(() => {
-      setIndice((actual) => (actual + 1) % lista.length);
-    }, 3000);
+    const reloj = setInterval(() => setIndice((a) => (a + 1) % lista.length), 3000);
     return () => clearInterval(reloj);
   }, [lista.length]);
-
   const actual = lista[indice] || "";
   const esVideo = actual.toLowerCase().endsWith(".mp4");
-
   return (
-    <a
-      href={post.url}
-      target="_blank"
-      rel="noreferrer"
-      className="overflow-hidden rounded-2xl border border-slate-200 bg-[#F8FAFC] transition hover:shadow-md"
-    >
+    <a href={post.url} target="_blank" rel="noreferrer" className="overflow-hidden rounded-2xl border border-slate-200 bg-[#F8FAFC] transition hover:shadow-md">
       <div className="relative aspect-square w-full overflow-hidden bg-slate-200">
         {esVideo ? (
           <video key={actual} src={actual} autoPlay loop muted playsInline className="h-full w-full object-cover" />
@@ -39,10 +22,7 @@ function TarjetaTrabajo({ post }) {
         {lista.length > 1 && (
           <div className="absolute bottom-3 left-0 right-0 flex justify-center gap-1.5">
             {lista.map((ruta, i) => (
-              <span
-                key={ruta}
-                className={`h-2 rounded-full transition-all ${i === indice ? "w-5 bg-[#D62828]" : "w-2 bg-white/80"}`}
-              />
+              <span key={ruta} className={`h-2 rounded-full transition-all ${i === indice ? "w-5 bg-[#D62828]" : "w-2 bg-white/80"}`} />
             ))}
           </div>
         )}
@@ -56,23 +36,10 @@ export default function App() {
   const [servicioActivo, setServicioActivo] = useState(SERVICIOS[0].id);
   const [filtroCaja, setFiltroCaja] = useState("Todos");
   const [menuWa, setMenuWa] = useState(false);
-  const [form, setForm] = useState({
-    nombre: "",
-    telefono: "",
-    marca: "",
-    modelo: "",
-    anio: "",
-    patente: "",
-    km: "",
-    combustible: "Bencina",
-    servicio: SERVICIOS[0].titulo,
-  });
-
+  const [form, setForm] = useState({ nombre: "", telefono: "", marca: "", modelo: "", anio: "", patente: "", km: "", combustible: "Bencina", servicio: SERVICIOS[0].titulo });
   const tabActual = SERVICIOS.find((s) => s.id === servicioActivo) || SERVICIOS[0];
-  const autosFiltrados =
-    filtroCaja === "Todos" ? VEHICULOS : VEHICULOS.filter((a) => a.transmision === filtroCaja);
+  const autosFiltrados = filtroCaja === "Todos" ? VEHICULOS : VEHICULOS.filter((a) => a.transmision === filtroCaja);
   const setCampo = (k) => (e) => setForm((prev) => ({ ...prev, [k]: e.target.value }));
-
   const enviarCotizacion = (e) => {
     e.preventDefault();
     const msg = `Hola Karventek, quiero cotizar: ${form.servicio} | ${form.marca} ${form.modelo} ${form.anio} | Patente: ${form.patente} | Km: ${form.km} | ${form.combustible} | Cliente: ${form.nombre} (${form.telefono})`;
@@ -93,48 +60,27 @@ export default function App() {
             <a href="#faq" className="hover:text-[#D62828]">Preguntas</a>
             <a href="#contacto" className="hover:text-[#D62828]">Contacto</a>
           </nav>
-          <a
-            href={linkWhatsapp(EMPRESA.whatsappTaller, "Hola Karventek, quiero agendar una hora de taller.")}
-            target="_blank"
-            rel="noreferrer"
-            className="rounded-lg bg-[#D62828] px-4 py-2 text-sm font-semibold text-white hover:bg-red-700"
-          >
-            Agendar hora
-          </a>
+          <a href={linkWhatsapp(EMPRESA.whatsappTaller, "Hola Karventek, quiero agendar una hora de taller.")} target="_blank" rel="noreferrer" className="rounded-lg bg-[#D62828] px-4 py-2 text-sm font-semibold text-white hover:bg-red-700">Agendar hora</a>
         </div>
       </header>
 
       <section id="inicio" className="bg-[#0B2545] text-white">
         <div className="mx-auto max-w-6xl px-4 py-16">
-          <p className="text-xs font-bold uppercase tracking-widest text-red-400">
-            Automotora y Servicio Técnico Multimarca · Talagante
-          </p>
-          <h1 className="mt-2 max-w-2xl text-4xl font-extrabold leading-tight md:text-5xl">
-            Todo para tu auto, en un solo lugar.
-          </h1>
-          <p className="mt-4 max-w-xl text-slate-200">
-            Te explicamos cada trabajo sin tecnicismos y con fotos reales. Compra un usado revisado o mantén tu vehículo con respaldo.
-          </p>
+          <p className="text-xs font-bold uppercase tracking-widest text-red-400">Automotora y Servicio Técnico Multimarca · Talagante</p>
+          <h1 className="mt-2 max-w-2xl text-4xl font-extrabold leading-tight md:text-5xl">Todo para tu auto, en un solo lugar.</h1>
+          <p className="mt-4 max-w-xl text-slate-200">Te explicamos cada trabajo sin tecnicismos y con fotos reales. Compra un usado revisado o mantén tu vehículo con respaldo.</p>
           <div className="mt-10 grid gap-6 md:grid-cols-2">
             <div className="rounded-2xl bg-white p-7 text-slate-900 shadow-lg">
               <span className="text-xs font-bold uppercase text-[#D62828]">Compra y Venta</span>
               <h2 className="mt-1 text-2xl font-bold text-[#0B2545]">Compra tu seminuevo</h2>
-              <p className="mt-2 text-sm text-slate-600">
-                Unidades revisadas mecánicamente y documentación lista para transferir.
-              </p>
-              <a href="#vitrina" className="mt-5 inline-block rounded-lg bg-[#0B2545] px-5 py-2.5 text-sm font-semibold text-white hover:bg-slate-800">
-                Ver vitrina de autos →
-              </a>
+              <p className="mt-2 text-sm text-slate-600">Unidades revisadas mecánicamente y documentación lista para transferir.</p>
+              <a href="#vitrina" className="mt-5 inline-block rounded-lg bg-[#0B2545] px-5 py-2.5 text-sm font-semibold text-white hover:bg-slate-800">Ver vitrina de autos →</a>
             </div>
             <div className="rounded-2xl border border-white/15 bg-white/10 p-7 text-white backdrop-blur">
               <span className="text-xs font-bold uppercase text-red-400">Taller Mecánico</span>
               <h2 className="mt-1 text-2xl font-bold">Mantén y repara tu auto</h2>
-              <p className="mt-2 text-sm text-slate-200">
-                Mantención por kilometraje, escáner, frenos e inspección precompra con evidencia fotográfica.
-              </p>
-              <a href="#taller" className="mt-5 inline-block rounded-lg bg-[#D62828] px-5 py-2.5 text-sm font-semibold text-white hover:bg-red-700">
-                Ver servicios y valores →
-              </a>
+              <p className="mt-2 text-sm text-slate-200">Mantención por kilometraje, escáner, frenos e inspección precompra con evidencia fotográfica.</p>
+              <a href="#taller" className="mt-5 inline-block rounded-lg bg-[#D62828] px-5 py-2.5 text-sm font-semibold text-white hover:bg-red-700">Ver servicios y valores →</a>
             </div>
           </div>
         </div>
@@ -144,16 +90,7 @@ export default function App() {
         <h2 className="text-3xl font-extrabold text-[#0B2545]">Servicios del taller</h2>
         <div className="mt-6 flex flex-wrap gap-2">
           {SERVICIOS.map((s) => (
-            <button
-              key={s.id}
-              type="button"
-              onClick={() => setServicioActivo(s.id)}
-              className={`rounded-lg px-4 py-2 text-sm font-semibold transition ${
-                servicioActivo === s.id
-                  ? "bg-[#D62828] text-white"
-                  : "border border-slate-300 bg-white text-[#0B2545] hover:border-[#0B2545]"
-              }`}
-            >
+            <button key={s.id} type="button" onClick={() => setServicioActivo(s.id)} className={`rounded-lg px-4 py-2 text-sm font-semibold transition ${servicioActivo === s.id ? "bg-[#D62828] text-white" : "border border-slate-300 bg-white text-[#0B2545] hover:border-[#0B2545]"}`}>
               {s.titulo}
             </button>
           ))}
@@ -161,9 +98,7 @@ export default function App() {
         <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <h3 className="text-2xl font-bold text-[#0B2545]">{tabActual.titulo}</h3>
-            <span className="rounded-full bg-red-50 px-4 py-1 text-sm font-bold text-[#D62828]">
-              {tabActual.precio}
-            </span>
+            <span className="rounded-full bg-red-50 px-4 py-1 text-sm font-bold text-[#D62828]">{tabActual.precio}</span>
           </div>
           <p className="mt-3 max-w-2xl text-slate-600">{tabActual.resumen}</p>
           <ul className="mt-5 grid gap-2 text-sm text-slate-700 md:grid-cols-3">
@@ -171,12 +106,27 @@ export default function App() {
               <li key={p} className="rounded-lg bg-slate-50 p-3 font-medium">✓ {p}</li>
             ))}
           </ul>
-          <a
-            href={linkWhatsapp(EMPRESA.whatsappTaller, `Hola Karventek, quiero cotizar ${tabActual.titulo}.`)}
-            target="_blank"
-            rel="noreferrer"
-            className="mt-6 inline-block rounded-lg bg-[#D62828] px-5 py-2.5 text-sm font-semibold text-white hover:bg-red-700"
-          >
+          {tabActual.tarifas && (
+            <details className="group mt-5 rounded-xl border border-slate-200 bg-slate-50 p-4">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-bold text-[#0B2545]">
+                <span>{tabActual.tituloTarifas}</span>
+                <span className="text-lg font-extrabold text-[#D62828] transition group-open:rotate-45">+</span>
+              </summary>
+              <div className="mt-4 divide-y divide-slate-200 border-t border-slate-200">
+                {tabActual.tarifas.map((fila) => (
+                  <div key={fila.sector} className="flex flex-wrap items-center justify-between gap-2 py-2.5 text-xs md:text-sm">
+                    <div>
+                      <p className="font-semibold text-[#0B2545]">{fila.sector}</p>
+                      <p className="text-xs text-slate-500">{fila.detalle}</p>
+                    </div>
+                    <span className="font-bold text-[#D62828]">{fila.valor}</span>
+                  </div>
+                ))}
+              </div>
+              {tabActual.notaTarifas && <p className="mt-3 text-xs leading-relaxed text-slate-600">{tabActual.notaTarifas}</p>}
+            </details>
+          )}
+          <a href={linkWhatsapp(EMPRESA.whatsappTaller, `Hola Karventek, quiero cotizar ${tabActual.titulo}.`)} target="_blank" rel="noreferrer" className="mt-6 inline-block rounded-lg bg-[#D62828] px-5 py-2.5 text-sm font-semibold text-white hover:bg-red-700">
             Cotizar este servicio por WhatsApp
           </a>
         </div>
@@ -188,14 +138,7 @@ export default function App() {
             <h2 className="text-3xl font-extrabold text-[#0B2545]">Vehículos disponibles</h2>
             <div className="flex gap-2">
               {["Todos", "Manual", "Automático"].map((tipo) => (
-                <button
-                  key={tipo}
-                  type="button"
-                  onClick={() => setFiltroCaja(tipo)}
-                  className={`rounded-lg px-3.5 py-1.5 text-sm font-semibold ${
-                    filtroCaja === tipo ? "bg-[#0B2545] text-white" : "bg-slate-100 text-slate-700"
-                  }`}
-                >
+                <button key={tipo} type="button" onClick={() => setFiltroCaja(tipo)} className={`rounded-lg px-3.5 py-1.5 text-sm font-semibold ${filtroCaja === tipo ? "bg-[#0B2545] text-white" : "bg-slate-100 text-slate-700"}`}>
                   {tipo}
                 </button>
               ))}
@@ -207,10 +150,16 @@ export default function App() {
                 <img src={auto.foto} alt={`${auto.marca} ${auto.modelo}`} className="aspect-video w-full object-cover" />
                 <div className="p-5">
                   <span className="text-xs font-bold uppercase text-[#D62828]">{auto.estado}</span>
-                  <h3 className="mt-1 text-lg font-bold text-[#0B2545]">{auto.marca} {auto.modelo} ({auto.anio})</h3>
-                  <p className="mt-1 text-xs text-slate-600">{auto.km} · {auto.transmision} · {auto.combustible}</p>
-                  <p className="mt-3 text-xl font-extrabold text-[#0B2545]">{auto.precio}</p>
-                                   <a
+                  <h3 className="mt-1 text-lg font-bold text-[#0B2545]">
+                    {auto.marca} {auto.modelo} ({auto.anio})
+                  </h3>
+                  <p className="mt-1 text-xs text-slate-600">
+                    {auto.km} · {auto.transmision} · {auto.combustible}
+                  </p>
+                  <p className="mt-3 text-xl font-extrabold text-[#0B2545]">
+                    {auto.precio}
+                  </p>
+                  <a
                     href={linkWhatsapp(EMPRESA.whatsappVentas, `Hola Karventek, consulto por ${auto.marca} ${auto.modelo} ${auto.anio} (${auto.precio}).`)}
                     target="_blank"
                     rel="noreferrer"
@@ -327,4 +276,3 @@ export default function App() {
     </div>
   );
 }
-
