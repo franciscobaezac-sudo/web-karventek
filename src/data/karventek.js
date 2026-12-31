@@ -4,6 +4,7 @@ const BASE_WA = [PROTO, "", ["wa", "me"].join("."), ""].join("/");
 const BASE_MAPS = [PROTO, "", ["maps", "google", "com"].join("."), "maps"].join("/");
 const DIRECCION_TEXTO =
   "Camino San Guillermo, Condominio Santa Isabel, Talagante, Región Metropolitana, Chile";
+
 export const EMPRESA = {
   nombre: "Karventek Automotriz",
   dominio: "www.karventek.cl",
@@ -21,7 +22,7 @@ export const SERVICIOS = [
   {
     id: "mantencion",
     titulo: "Mantención por kilometraje",
-    precio: "Desde $69.990",
+    precio: "Desde $89.990",
     resumen:
       "Cambio de aceite, filtros y revisión de puntos de seguridad según pauta del fabricante.",
     puntos: [
@@ -33,13 +34,13 @@ export const SERVICIOS = [
   {
     id: "precompra",
     titulo: "Inspección Precompra",
-    precio: "$69.900",
+    precio: "Desde $79.990",
     resumen:
-      "Revisión completa antes de comprar un vehículo usado para evitar fallas ocultas y gastos sorpresa.",
+      "Revisión completa en terreno antes de comprar un usado. Incluye traslado sin costo en la Provincia de Talagante; para Provincia de Santiago y sectores más alejados aplicamos un adicional acotado por distancia.",
     puntos: [
-      "Escáner electrónico multimarca",
-      "Revisión de frenos, tren delantero y fugas",
-      "Informe claro sin tecnicismos",
+      "Sin recargo en Provincia de Talagante",
+      "Provincia de Santiago: adicional traslado según comuna",
+      "Escáner, frenos, fugas e informe con fotos",
     ],
   },
   {
