@@ -2,8 +2,8 @@ const PROTO = "https:";
 const BASE_IG = [PROTO, "", ["www", "instagram", "com"].join("."), "karventek_automotriz"].join("/");
 const BASE_WA = [PROTO, "", ["wa", "me"].join("."), ""].join("/");
 const BASE_MAPS = [PROTO, "", ["maps", "google", "com"].join("."), "maps"].join("/");
-const DIRECCION_TEXTO = "Talagante, Región Metropolitana, Chile";
-
+const DIRECCION_TEXTO =
+  "Camino San Guillermo, Condominio Santa Isabel, Talagante, Región Metropolitana, Chile";
 export const EMPRESA = {
   nombre: "Karventek Automotriz",
   dominio: "www.karventek.cl",
